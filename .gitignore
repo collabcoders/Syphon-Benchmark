@@ -1,0 +1,9 @@
+.DS_Store
+BenchA.app/
+BenchB.app/
+BenchX.app/
+forkbench
+stockbench
+portprobe
+s.*
+r.*

@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Syphon benchmark (Debug)",
+      "type": "shell",
+      "command": "sh",
+      "args": [
+        "build.sh"
+      ],
+      "options": {
+        "env": {
+          "FORK": "${input:forkFrameworkDir}",
+          "STOCK": "${input:stockFrameworkDir}",
+          "DEBUG": "1"
+        }
+      },
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "forkFrameworkDir",
+      "type": "promptString",
+      "description": "Directory containing the fork's Syphon.framework"
+    },
+    {
+      "id": "stockFrameworkDir",
+      "type": "promptString",
+      "description": "Directory containing the stock Syphon.framework"
+    }
+  ]
+}

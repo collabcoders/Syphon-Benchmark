@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Benchmark: serve",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/forkbench",
+      "args": [
+        "serve",
+        "debug-bench",
+        "60"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "FPS": "60",
+        "THREAD": "main",
+        "BUSY": "0"
+      },
+      "preLaunchTask": "Build Syphon benchmark (Debug)"
+    },
+    {
+      "name": "Benchmark: receive",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/forkbench",
+      "args": [
+        "receive",
+        "debug-bench",
+        "60"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "BUSY": "0"
+      },
+      "preLaunchTask": "Build Syphon benchmark (Debug)"
+    },
+    {
+      "name": "Port probe",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/portprobe",
+      "args": [
+        "agent"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build Syphon benchmark (Debug)"
+    }
+  ]
+}
