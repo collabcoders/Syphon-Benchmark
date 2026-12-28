@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "Benchmark: serve",
-      "type": "lldb",
+      "type": "lldb-dap",
       "request": "launch",
       "program": "${workspaceFolder}/forkbench",
       "args": [
@@ -21,7 +21,7 @@
     },
     {
       "name": "Benchmark: receive",
-      "type": "lldb",
+      "type": "lldb-dap",
       "request": "launch",
       "program": "${workspaceFolder}/forkbench",
       "args": [
@@ -37,7 +37,7 @@
     },
     {
       "name": "Port probe",
-      "type": "lldb",
+      "type": "lldb-dap",
       "request": "launch",
       "program": "${workspaceFolder}/portprobe",
       "args": [

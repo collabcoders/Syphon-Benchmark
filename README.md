@@ -64,8 +64,10 @@ The VS Code prompts accept the same repository URLs or local framework directori
 URLs above as defaults. To update cached URL builds, run the **Build Syphon benchmark (Debug,
 refresh repositories)** task; the normal debug launch reuses the cached versions.
 
-In VS Code, use **Benchmark: serve** or **Benchmark: receive** from the Run and Debug view. The
-launch configurations compile with `DEBUG=1`, use `forkbench`, and pass the required arguments.
+In VS Code, install the **LLDB DAP** extension by LLVM and use **Benchmark: serve** or
+**Benchmark: receive** from the Run and Debug view. The extension requires the `lldb-dap`
+executable from Xcode or another LLVM toolchain. The launch configurations compile with `DEBUG=1`,
+use `forkbench`, and pass the required arguments.
 For an end-to-end trace, start **Benchmark: serve**, then start **Benchmark: receive** in a second
 debug session. Both defaults use the server name `debug-bench`.
 
