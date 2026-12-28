@@ -6,5 +6,6 @@ BenchX.app/
 forkbench
 stockbench
 portprobe
+*.dSYM/
 s.*
 r.*
