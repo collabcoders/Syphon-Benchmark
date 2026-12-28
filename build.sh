@@ -2,7 +2,7 @@
 # Builds the benchmark against the fork and against stock Syphon.
 #   FORK=<dir containing the fork's Syphon.framework> STOCK=<dir containing stock Syphon.framework> sh build.sh
 set -e
-: "${FORK:?set FORK to the directory holding the fork's Syphon.framework}"
+: "${FORK:?set FORK to the directory holding the fork Syphon.framework}"
 : "${STOCK:?set STOCK to the directory holding stock Syphon.framework}"
 FLAGS="-fobjc-arc -O2 -framework Syphon -framework Cocoa -framework IOSurface"
 if [ "${DEBUG:-0}" = "1" ]; then
