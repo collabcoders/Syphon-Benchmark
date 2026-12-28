@@ -40,13 +40,13 @@
     {
       "id": "forkFrameworkSource",
       "type": "promptString",
-      "description": "Fork repository URL or local folder containing Syphon.framework",
+      "description": "Syphon fork URL or local folder containing the fork's Syphon.framework (not the official Syphon repository)",
       "default": "https://github.com/collabcoders/Syphon-Framework.git"
     },
     {
       "id": "stockFrameworkSource",
       "type": "promptString",
-      "description": "Stock repository URL or local folder containing Syphon.framework",
+      "description": "Official Syphon repository URL or local folder containing the official Syphon.framework (not a fork)",
       "default": "https://github.com/Syphon/Syphon-Framework.git"
     }
   ]
