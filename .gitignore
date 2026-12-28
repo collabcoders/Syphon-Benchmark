@@ -1,4 +1,5 @@
 .DS_Store
+.build/
 BenchA.app/
 BenchB.app/
 BenchX.app/

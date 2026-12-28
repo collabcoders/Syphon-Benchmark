@@ -19,7 +19,18 @@ on the main thread.
 
 ## Building
 
-    FORK=/path/to/fork/Build/Products/Release STOCK=/path/to/stock/Build/Products/Release sh build.sh
+You need Xcode and Git. Give `FORK` and `STOCK` either repository URLs or local directories
+containing built `Syphon.framework` bundles. For example:
+
+    FORK=https://github.com/collabcoders/Syphon-Framework.git STOCK=https://github.com/Syphon/Syphon-Framework.git sh build.sh
+
+For URLs, the script clones the repositories and builds their default branches under `.build/`.
+It reuses the cached builds on later runs; set `SYPHON_REFRESH_FRAMEWORKS=1` to fetch the latest
+default-branch commits and rebuild if they changed. URL builds execute the repositories' Xcode
+build steps, so use trusted sources. Local framework directories are not updated by this option.
+
+The fork framework must include a signed `SyphonBridge.xpc` for `BenchX`; the fork's default Xcode
+signing settings provide this.
 
 This makes `forkbench` and `stockbench` (unsandboxed), and three ad-hoc signed sandboxed apps:
 `BenchA` and `BenchB` (no embedded bridge, different app groups) and `BenchX` (embedded bridge).
@@ -49,8 +60,9 @@ Set `FORK` and `STOCK`, then build with debug symbols:
 
     FORK=/path/to/fork/Build/Products/Release STOCK=/path/to/stock/Build/Products/Release DEBUG=1 sh build.sh
 
-When using the VS Code launch configurations, enter the directories containing
-`Syphon.framework` in the two prompts instead of setting environment variables.
+The VS Code prompts accept the same repository URLs or local framework directories, with the
+URLs above as defaults. To update cached URL builds, run the **Build Syphon benchmark (Debug,
+refresh repositories)** task; the normal debug launch reuses the cached versions.
 
 In VS Code, use **Benchmark: serve** or **Benchmark: receive** from the Run and Debug view. The
 launch configurations compile with `DEBUG=1`, use `forkbench`, and pass the required arguments.

@@ -10,25 +10,44 @@
       ],
       "options": {
         "env": {
-          "FORK": "${input:forkFrameworkDir}",
-          "STOCK": "${input:stockFrameworkDir}",
+          "FORK": "${input:forkFrameworkSource}",
+          "STOCK": "${input:stockFrameworkSource}",
           "DEBUG": "1"
         }
       },
       "problemMatcher": [],
       "group": "build"
+    },
+    {
+      "label": "Build Syphon benchmark (Debug, refresh repositories)",
+      "type": "shell",
+      "command": "sh",
+      "args": [
+        "build.sh"
+      ],
+      "options": {
+        "env": {
+          "FORK": "${input:forkFrameworkSource}",
+          "STOCK": "${input:stockFrameworkSource}",
+          "DEBUG": "1",
+          "SYPHON_REFRESH_FRAMEWORKS": "1"
+        }
+      },
+      "problemMatcher": []
     }
   ],
   "inputs": [
     {
-      "id": "forkFrameworkDir",
+      "id": "forkFrameworkSource",
       "type": "promptString",
-      "description": "Directory containing the fork's Syphon.framework"
+      "description": "Fork repository URL or local folder containing Syphon.framework",
+      "default": "https://github.com/collabcoders/Syphon-Framework.git"
     },
     {
-      "id": "stockFrameworkDir",
+      "id": "stockFrameworkSource",
       "type": "promptString",
-      "description": "Directory containing the stock Syphon.framework"
+      "description": "Stock repository URL or local folder containing Syphon.framework",
+      "default": "https://github.com/Syphon/Syphon-Framework.git"
     }
   ]
 }
